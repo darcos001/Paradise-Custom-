@@ -56,7 +56,7 @@ export default function ContratFormatte({ contenu, surImprimer }) {
 
         <div className="px-8 py-8">
           <h1 className="text-center text-2xl font-extrabold text-gray-900">CONTRAT DE TRAVAIL</h1>
-          <p className="text-center text-gray-500 italic text-sm mt-1 mb-8">Mécanicien — Garage Los Santos Custom</p>
+          <p className="text-center text-gray-500 italic text-sm mt-1 mb-8">Mécanicien — Garage Paradies Custom</p>
 
           <div className="flex flex-col gap-1">
             {blocs.map((bloc, i) => {
