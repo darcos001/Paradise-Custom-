@@ -47,7 +47,7 @@ export default function ContratFormatte({ contenu, surImprimer }) {
           <div className="flex items-center gap-2">
             <Wrench size={22} className="text-[#3b82f6]" />
             <span className="text-2xl font-extrabold">
-              <span className="text-[#3b82f6]">LS </span>
+              <span className="text-[#3b82f6]">PARADIES </span>
               <span className="text-[#d97706]">CUSTOM</span>
             </span>
           </div>
