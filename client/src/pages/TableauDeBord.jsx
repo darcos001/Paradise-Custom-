@@ -121,7 +121,10 @@ function TableauInterventions({ lignes, type }) {
                 </span>
               </td>
             ) : (
-              <td className="py-3 text-accent-green font-semibold">+{formaterArgent(ligne.benefice)}</td>
+              <td className={`py-3 font-semibold ${ligne.benefice < 0 ? 'text-red-400' : 'text-accent-green'}`}>
+                {ligne.benefice >= 0 ? '+' : ''}
+                {formaterArgent(ligne.benefice)}
+              </td>
             )}
             {type === 'reparation' && (
               <td className="py-3 text-right text-white font-semibold">{formaterArgent(ligne.prix)}</td>
