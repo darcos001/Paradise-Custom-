@@ -289,8 +289,13 @@ export default function RepasCustom() {
                   <td className="py-3 text-right text-white font-semibold whitespace-nowrap">
                     {formaterArgent(ligne.prix)}
                   </td>
-                  <td className="py-3 text-right text-accent-green font-semibold whitespace-nowrap">
-                    +{formaterArgent(ligne.benefice)}
+                  <td
+                    className={`py-3 text-right font-semibold whitespace-nowrap ${
+                      ligne.benefice < 0 ? 'text-red-400' : 'text-accent-green'
+                    }`}
+                  >
+                    {ligne.benefice >= 0 ? '+' : ''}
+                    {formaterArgent(ligne.benefice)}
                   </td>
                   <td className="py-3 text-right">
                     {(ligne.employe_id === employe.id || employe.est_admin) && (
