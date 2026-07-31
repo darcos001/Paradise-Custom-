@@ -104,6 +104,10 @@ router.delete('/:id', exigerAdmin, (req, res) => {
   const suppressionComplete = db.transaction(() => {
     db.prepare('DELETE FROM interventions WHERE employe_id = ?').run(id);
     db.prepare('DELETE FROM sessions_service WHERE employe_id = ?').run(id);
+    db.prepare('DELETE FROM signatures_contrat WHERE employe_id = ?').run(id);
+    // depenses.employe_id est optionnel : on garde l'historique des dépenses,
+    // on détache juste le lien vers l'employé supprimé.
+    db.prepare('UPDATE depenses SET employe_id = NULL WHERE employe_id = ?').run(id);
     db.prepare('DELETE FROM employes WHERE id = ?').run(id);
   });
   suppressionComplete();
