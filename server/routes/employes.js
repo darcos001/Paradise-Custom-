@@ -101,16 +101,28 @@ router.delete('/:id', exigerAdmin, (req, res) => {
     return res.status(404).json({ erreur: 'Employé introuvable' });
   }
 
-  const suppressionComplete = db.transaction(() => {
-    db.prepare('DELETE FROM interventions WHERE employe_id = ?').run(id);
-    db.prepare('DELETE FROM sessions_service WHERE employe_id = ?').run(id);
-    db.prepare('DELETE FROM signatures_contrat WHERE employe_id = ?').run(id);
-    // depenses.employe_id est optionnel : on garde l'historique des dépenses,
-    // on détache juste le lien vers l'employé supprimé.
-    db.prepare('UPDATE depenses SET employe_id = NULL WHERE employe_id = ?').run(id);
-    db.prepare('DELETE FROM employes WHERE id = ?').run(id);
-  });
-  suppressionComplete();
+  try {
+    const suppressionComplete = db.transaction(() => {
+      db.prepare('DELETE FROM interventions WHERE employe_id = ?').run(id);
+      db.prepare('DELETE FROM sessions_service WHERE employe_id = ?').run(id);
+      db.prepare('DELETE FROM signatures_contrat WHERE employe_id = ?').run(id);
+      // depenses.employe_id est optionnel : on garde l'historique des dépenses,
+      // on détache juste le lien vers l'employé supprimé.
+      db.prepare('UPDATE depenses SET employe_id = NULL WHERE employe_id = ?').run(id);
+      db.prepare('DELETE FROM employes WHERE id = ?').run(id);
+    });
+    suppressionComplete();
+  } catch (e) {
+    // DIAGNOSTIC TEMPORAIRE : on liste toutes les violations de clé étrangère
+    // présentes dans la base pour trouver la vraie cause du blocage.
+    const violations = db.pragma('foreign_key_check');
+    console.error('Violations FK détectées :', JSON.stringify(violations, null, 2));
+    return res.status(500).json({
+      erreur: 'Suppression impossible (diagnostic)',
+      violations,
+      messageOriginal: e.message,
+    });
+  }
 
   res.json({ ok: true });
 });
